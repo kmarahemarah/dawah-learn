@@ -2,7 +2,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import Admiinform from "./login/(components)/admin";
-const  CreationPage = async () => {
+export default async function  CreationPage () {
    const token = (await cookies()).get("admin_session");
 
 
@@ -16,4 +16,3 @@ const  CreationPage = async () => {
   );
 };
 
-export default CreationPage;

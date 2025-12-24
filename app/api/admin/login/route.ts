@@ -6,11 +6,10 @@ export async function POST(req: Request) {
   if (password !== process.env.ADMIN_PASSWORD) {
     return new Response("Unauthorized", { status: 401 });
   }
-  const cookieStore = await cookies();
 
-   cookieStore.set("admin_session", "true", {
+  (await cookies()).set("admin_session", "true", {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure: true,
     sameSite: "strict",
     path: "/",
   });
