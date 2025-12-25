@@ -6,7 +6,7 @@ export default function AdminLoginPage() {
   const [error, setError] = useState("");
 
     async function handleSubmit(e: React.FormEvent) {
-      e.preventDefault();
+      e.preventDefault();// مهم فشخ 
 try{
       const res = await fetch("/api/admin/login", {
         method: "POST",
