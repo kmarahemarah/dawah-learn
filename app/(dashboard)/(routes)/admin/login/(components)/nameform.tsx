@@ -1,6 +1,7 @@
 'use client";'
 import { Input } from "@/components/ui/input";
 const NameForm = () => {
+    
     return (
              <div className="mb-4">
           <div className="flex justify-between items-center mb-1">

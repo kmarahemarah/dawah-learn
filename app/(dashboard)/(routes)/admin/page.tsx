@@ -2,26 +2,17 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import NameForm from "./login/(components)/nameform";
+import { UserCircle } from "lucide-react";
 import DescriptionForm from "./login/(components)/descriptionForm";
 import CategoryForm from "./login/(components)/categoryForm";
 import ImageForm from "./login/(components)/imageForm";
 import LinkAndSoursesForm from "./login/(components)/LinksAndSoursesForm";
 import { Button } from "@/components/ui/button";
+import NavbarForm from "./login/(components)/Navbar";
 export default async function  CreationPage () {
    const token = (await cookies()).get("admin_session");
 
-   const handleLogout = async (e: React.FormEvent) => {
-    e.preventDefault();
-    try{
-    const res= await fetch("/api/admin/logout", {
-      method: "DELETE",
-    });
-    if (res.ok) {
-      redirect("/admin/login");
-    }
-  }catch(err){
-    console.error("Logout failed", err);
-  };}
+   
 
   if (!token) return redirect("/admin/login");
  
@@ -29,12 +20,7 @@ export default async function  CreationPage () {
     <div className="min-h-screen bg-[#f7f6f2] pb-8">
 
      <div>
-             <div className="w-full border-b bg-white py-2 text-center text-sm text-gray-700">
-        إضافة شبهة جديدة
-        <div className="text-xs text-gray-500 mt-1">
-          الرئيسية &gt; لوحة التحكم &gt; إضافة شبهة
-        </div>
-      </div>
+           <NavbarForm/>
 
       {/* Title */}
       <div className="mt-6 mb-2 text-center">
