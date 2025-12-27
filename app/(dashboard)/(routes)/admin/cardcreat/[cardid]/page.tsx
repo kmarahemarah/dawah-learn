@@ -1,16 +1,17 @@
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import NameForm from "./login/(components)/nameform";
-import { UserCircle } from "lucide-react";
-import DescriptionForm from "./login/(components)/descriptionForm";
-import CategoryForm from "./login/(components)/categoryForm";
-import ImageForm from "./login/(components)/imageForm";
-import LinkAndSoursesForm from "./login/(components)/LinksAndSoursesForm";
+import DescriptionForm from "./(components)/descriptionForm";
+import CategoryForm from "./(components)/categoryForm";
+import ImageForm from "./(components)/imageForm";
+import LinkAndSoursesForm from "./(components)/LinksAndSoursesForm";
 import { Button } from "@/components/ui/button";
-import NavbarForm from "./login/(components)/Navbar";
-export default async function  CreationPage () {
-   const token = (await cookies()).get("admin_session");
+import NavbarForm from "./(components)/Navbar";
+import TittleForm from "./(components)/tittleform";
+
+export default async function CreationPage({ params }: { params: { cardid: string } }) {
+  const { cardid } = params;
+  const token = (await cookies()).get("admin_session");
 
    
 
@@ -33,10 +34,11 @@ export default async function  CreationPage () {
       {/* Form */}
       <div className="max-w-3xl mx-auto bg-white rounded-lg shadow p-4 md:p-8 mt-4">
         {/* عنوان الشبهة */}
-       <NameForm />
+       <TittleForm  cardid={cardid}
+       />
 
         {/* وصف الشبهة */}
-        <DescriptionForm/>
+        <DescriptionForm cardid={cardid}/>
 
         {/* الفئة */}
         <CategoryForm/>

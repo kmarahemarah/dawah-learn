@@ -11,8 +11,13 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
-model Admin {
-  id        String   @id @default(cuid())
-  password  String
-  createdAt DateTime @default(now())
+model card {
+  cardid          String      @id @default(uuid())
+  tittle        String
+  description String
+  category    String
+  imageUrl    String
+  linkes       String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }

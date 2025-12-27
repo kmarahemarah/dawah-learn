@@ -1,26 +1,30 @@
 "use client";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 export default function AdminLoginPage() {
     const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
+const router=useRouter();
+   async function handleSubmit(e: React.FormEvent) {
+  e.preventDefault();
 
-    async function handleSubmit(e: React.FormEvent) {
-      e.preventDefault();// مهم فشخ 
-try{
-      const res = await fetch("/api/admin/login", {
-        method: "POST",
-        body: JSON.stringify({ password }),
-      });
-  
-      if (res.ok) {
-        window.location.href = "/admin";
-      } else {
-        setError("Password غلط");
-      }}catch(err){
-        setError("حدث خطأ ما. حاول مرة أخرى.");
-      }
-    }
+  try {
+    const res = await fetch("/api/admin/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ password }),
+    });
+
+    if (!res.ok) throw new Error("Unauthorized");
+
+    const data = await res.json();
+    router.push(`/admin/cardcreat/${data.cardId}`);
+  } catch (err) {
+    console.log("Login failed");}
+}
+
     
 
   return (<div>
