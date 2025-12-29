@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono,Amiri } from "next/font/google";
-
+import { Toaster } from 'react-hot-toast';
 import "./globals.css";
 
 const geistSans = Geist({
@@ -34,6 +34,7 @@ export default function RootLayout({
       <body
         className={`${amiri.className}${geistSans.variable} ${amiri.className} ${geistMono.variable} antialiased`}      >
         {children}
+        <Toaster position="bottom-left" />
       </body>
     </html>
   );
