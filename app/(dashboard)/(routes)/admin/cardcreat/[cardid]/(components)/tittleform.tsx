@@ -1,11 +1,11 @@
 'use client'
 import { Input } from "@/components/ui/input";
-import { FormEvent, useState } from "react";
+import {  useState } from "react";
 
-type TittleFormProps = { cardid: string };
+type TittleFormProps = { cardid: string, initialTittle?: string };
 
-const TittleForm = ({ cardid }: TittleFormProps) => {
-  const [tittle, settittle] = useState("");
+const TittleForm = ({ cardid,initialTittle }: TittleFormProps) => {
+  const [tittle, settittle] = useState(initialTittle ||"");//initialTittle is the one that comes from the database and make the title shown the same as the database
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault(); // مهم فشخ
     try {
@@ -26,7 +26,7 @@ const TittleForm = ({ cardid }: TittleFormProps) => {
         </label>
       </div>
       <form onSubmit={handleSubmit}>
-        <Input onChange={(e) => settittle(e.target.value)} placeholder="أدخل عنوان الشبهة" className="text-right" />
+        <Input value={tittle} onChange={(e) => settittle(e.target.value)} placeholder="أدخل عنوان الشبهة" className="text-right" />
       </form>
     </div>
   );

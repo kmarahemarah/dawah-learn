@@ -1,13 +1,108 @@
-'use client";'
-import { Input } from "@/components/ui/input";
+'use client'
+import * as Z from "zod"
+import axios from "axios";
+ import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import { useRouter } from "next/navigation";
+import { Form,FormControl,FormDescription,FormField,FormItem,FormLabel,FormMessage } from "@/components/ui/form";
+import { Button } from "@/components/ui/button";
+import toast from "react-hot-toast";
+import { Pencil } from "lucide-react";
+import { useState } from "react";
 import { Textarea } from "@/components/ui/textarea";
-const LinkAndSoursesForm = () => {
+import { cn } from "@/lib/utils";
+type DesFormProps = { cardid: string,
+      initiallinkes?: string;
+ };
+const formSchema =Z.object({
+    linkes: Z.string().min(1, {
+message: "description is required",}).max(300,{message:"the maximum words is 300 WORD"})
+})
+const LinkAndSoursesForm = ({ cardid,initiallinkes }: DesFormProps) => {
+ const router = useRouter()
+const [isEditing,setIsEditing] = useState(false)
+const toggleEdit =()=>setIsEditing((current)=>!current)//this will make the false to true and true to false
+
+    const form =useForm<Z.infer<typeof formSchema>>({
+        resolver:zodResolver(formSchema),
+        defaultValues:{
+            linkes: initiallinkes ||"",
+
+        }, mode:"onChange"
+    })
+    const {isSubmitting,isValid} = form.formState
+
+    const onSubmit = async(values :Z.infer<typeof formSchema>) =>{
+
+        
+    try{
+      await axios.patch(`/api/admin/${cardid}`,values);
+      toast.success("Course linkes updated successfully");
+      toggleEdit()
+      router.refresh()//refresh the page to see the changes
+      
+
+    }catch{toast.error("Something went wrong")}
+    
+        
+    }
+    
+
     return (
-              <div className="mb-4">
-          <div className="font-medium text-sm mb-1">المصادر أو الروابط</div>
-          <Textarea rows={2} placeholder="أدخل المصادر أو الروابط المتوفرة، كل مصدر في سطر" className="text-right" />
-        </div>
-      );
+
+<div className="mt-6 border  rounded-md p-4 md:w-179 ">
+ <div className="font-medium flex items-center justify-between">
+<div className="flex justify-between items-center mb-1">
+            <label className="font-medium text-sm">وصف الشبهة بالتفصيل <span className="text-red-500">*</span></label>
+          </div>
+ <Button  className="hover:bg-gray-400" onClick={toggleEdit} variant={"ghost"}>
+    {isEditing  ? (
+        <>cansel </>
+    ): (
+        <>
+        <Pencil className="h-4 w-4 mr-2" />
+           </>
+    )}
+ </Button>
+ </div>
+ {!isEditing &&(
+
+     <p className={cn("text-sm text-gray-600",!initiallinkes && "text-gray-300 italic"  )}>
+         {initiallinkes || "No description available"}
+     </p>
+    
+
+    
+ )}
+ {isEditing && (
+    <Form {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 mt-4">
+            <FormField
+                control={form.control}
+                name="linkes"
+                render={({field}) => (
+
+                    <FormItem>
+                        <FormLabel>Course description</FormLabel>
+                        <FormControl>
+                            <Textarea disabled={isSubmitting} placeholder="This course is about ...." {...field} />
+                        </FormControl>
+                        <FormDescription>
+                          edit your course description
+                            </FormDescription>
+                        <FormMessage />
+                    </FormItem>
+                )}
+            />
+            <div className="flex">
+                <Button disabled={!isValid || isSubmitting} type="submit" className=" mr-2">Save</Button>
+                
+            </div>
+        </form>
+    </Form>
+ )}
+</div>
+
+    )
 }
- 
 export default LinkAndSoursesForm;

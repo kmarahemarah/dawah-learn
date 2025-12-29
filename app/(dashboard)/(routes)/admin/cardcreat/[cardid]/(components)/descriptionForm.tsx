@@ -9,14 +9,16 @@ import { Button } from "@/components/ui/button";
 import toast from "react-hot-toast";
 import { Pencil } from "lucide-react";
 import { useState } from "react";
-import { cn } from "@/lib/utils";
 import { Textarea } from "@/components/ui/textarea";
-type TittleFormProps = { cardid: string };
+import { cn } from "@/lib/utils";
+type DesFormProps = { cardid: string,
+      initialDescription?: string;
+ };
 const formSchema =Z.object({
     description: Z.string().min(1, {
 message: "description is required",}).max(300,{message:"the maximum words is 300 WORD"})
 })
-const DescriptionForm = ({ cardid }: TittleFormProps) => {
+const DescriptionForm = ({ cardid,initialDescription }: DesFormProps) => {
  const router = useRouter()
 const [isEditing,setIsEditing] = useState(false)
 const toggleEdit =()=>setIsEditing((current)=>!current)//this will make the false to true and true to false
@@ -24,7 +26,7 @@ const toggleEdit =()=>setIsEditing((current)=>!current)//this will make the fals
     const form =useForm<Z.infer<typeof formSchema>>({
         resolver:zodResolver(formSchema),
         defaultValues:{
-            description: ""
+            description: initialDescription ||"",
 
         }, mode:"onChange"
     })
@@ -64,12 +66,13 @@ const toggleEdit =()=>setIsEditing((current)=>!current)//this will make the fals
  </Button>
  </div>
  {!isEditing &&(
-    // <p className={cn("text-sm text-gray-600",!initialData.description && "text-gray-300 italic"  )}>
-    //     {initialData.description || "No description available"}
-    // </p>
-    <p>
 
-    </p>
+     <p className={cn("text-sm text-gray-600",!initialDescription && "text-gray-300 italic"  )}>
+         {initialDescription || "No description available"}
+     </p>
+    
+
+    
  )}
  {isEditing && (
     <Form {...form}>
@@ -103,12 +106,3 @@ const toggleEdit =()=>setIsEditing((current)=>!current)//this will make the fals
     )
 }
 export default DescriptionForm;
-//  <div className="mb-4">
-//           <div className="flex justify-between items-center mb-1">
-//             <label className="font-medium text-sm">وصف الشبهة بالتفصيل <span className="text-red-500">*</span></label>
-//           </div>
-//           <form onSubmit={handleSubmit}>
-
-//           <Textarea onChange={} rows={4} placeholder="أدخل وصفاً مفصلاً للشبهة" className="text-right" />
-//           </form>
-//         </div>

@@ -18,7 +18,6 @@ export async function POST(req: Request) {
     data:{
       tittle: 'untittled',
       description: 'no description',
-      category: 'general',
       linkes: 'no links',
       imageUrl: 'no image',
   

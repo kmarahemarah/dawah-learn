@@ -8,13 +8,16 @@ import LinkAndSoursesForm from "./(components)/LinksAndSoursesForm";
 import { Button } from "@/components/ui/button";
 import NavbarForm from "./(components)/Navbar";
 import TittleForm from "./(components)/tittleform";
-
+import CardCategorySelect from "./(components)/categoryForm";
+import { getPrismaClient } from "@/lib/db";
 export default async function CreationPage({ params }: { params: { cardid: string } }) {
+
+
+
+
+  const card = await getPrismaClient().card.findUnique({ where: { cardid: params.cardid } });
   const { cardid } = params;
   const token = (await cookies()).get("admin_session");
-
-   
-
   if (!token) return redirect("/admin/login");
  
   return (
@@ -35,18 +38,28 @@ export default async function CreationPage({ params }: { params: { cardid: strin
       <div className="max-w-3xl mx-auto bg-white rounded-lg shadow p-4 md:p-8 mt-4">
         {/* عنوان الشبهة */}
        <TittleForm  cardid={cardid}
+  initialTittle={card?.tittle}
        />
 
         {/* وصف الشبهة */}
-        <DescriptionForm cardid={cardid}/>
+        <DescriptionForm cardid={cardid}
+        initialDescription={card?.description}/>
 
         {/* الفئة */}
-        <CategoryForm/>
+        <CardCategorySelect
+  cardid={cardid}
+  initialCategoryId={card?.categoryId}
+/>
+
         {/* صورة اختيارية */}
         <ImageForm/>
 
         {/* المصادر أو الروابط */}
-       <LinkAndSoursesForm/>
+       <LinkAndSoursesForm
+       cardid={cardid}
+  initiallinkes={card?.linkes}
+       
+       />
 
         {/* أزرار */}
         <div className="flex flex-col md:flex-row gap-3">

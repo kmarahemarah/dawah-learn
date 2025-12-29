@@ -15,9 +15,15 @@ model card {
   cardid          String      @id @default(uuid())
   tittle        String
   description String
-  category    String
+   categoryId  String?
+  category    Category? @relation(fields: [categoryId], references: [id])
   imageUrl    String
   linkes       String
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+}
+model Category {
+  id    String @id @default(cuid())
+  name  String
+  cards card[]
 }

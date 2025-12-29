@@ -32,8 +32,7 @@ export default function RootLayout({
   return (
     <html lang="ar" dir="rtl">
       <body
-        className={`${amiri.className}${geistSans.variable} ${amiri.className} ${geistMono.variable} antialiased`}
-      >
+        className={`${amiri.className}${geistSans.variable} ${amiri.className} ${geistMono.variable} antialiased`}      >
         {children}
       </body>
     </html>
