@@ -1,12 +1,13 @@
 'use client';
 
 import { UploadCloud } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import toast from "react-hot-toast";
+import axios from "axios";
 
 type Props = {
   cardid: string;
-  initialImage?: string; // URL الصورة لو موجودة
+  initialImage?: string; // لو فيه صورة موجودة
 };
 
 const ImageForm = ({ cardid, initialImage }: Props) => {
@@ -14,20 +15,25 @@ const ImageForm = ({ cardid, initialImage }: Props) => {
   const [preview, setPreview] = useState<string | null>(initialImage || null);
   const [loading, setLoading] = useState(false);
 
-  // رفع الصورة مباشرة على السيرفر
   const handleUpload = async (file: File) => {
-    const formData = new FormData();
-    formData.append("image", file);
-
     setLoading(true);
     try {
-      const res = await fetch(`/api/admin/${cardid}/image`, {
-        method: "POST",
-        body: formData,
-      });
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("upload_preset", "unsigned_upload"); // preset من Cloudinary
 
-      const data = await res.json(); // نفترض backend يرجع { url: "path/to/file" }
-      setPreview(data.url);
+      const res = await fetch(
+        `https://api.cloudinary.com/v1_1/dyzgzcago/image/upload`,
+        { method: "POST", body: formData }
+      );
+      const data = await res.json();
+
+      setPreview(data.secure_url); // preview مباشر
+      setFileName(file.name);
+
+      // حفظ URL في DB
+      await axios.patch(`/api/admin/${cardid}`, { imageUrl: data.secure_url });
+
       toast.success("Image uploaded!");
     } catch (err) {
       console.log(err);
@@ -39,7 +45,7 @@ const ImageForm = ({ cardid, initialImage }: Props) => {
 
   return (
     <div className="mb-4">
-      <div className="font-medium text-sm mb-1">أضف صورة (اختياري)</div>
+      <div className="font-medium text-sm mb-1">أضف صورة</div>
 
       <label
         htmlFor="file-upload"
@@ -58,10 +64,9 @@ const ImageForm = ({ cardid, initialImage }: Props) => {
           accept="image/*"
           className="hidden"
           disabled={loading}
-          onChange={e => {
+          onChange={(e) => {
             const file = e.target.files?.[0];
             if (!file) return;
-            setFileName(file.name);
             handleUpload(file);
           }}
         />
