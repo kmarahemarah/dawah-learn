@@ -52,7 +52,10 @@ export default async function CreationPage({ params }: { params: { cardid: strin
 />
 
         {/* صورة اختيارية */}
-        <ImageForm/>
+        <ImageForm
+           cardid={cardid}
+  initialImage={card?.imageUrl}
+        />
 
         {/* المصادر أو الروابط */}
        <LinkAndSoursesForm
