@@ -2,14 +2,13 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import DescriptionForm from "./(components)/descriptionForm";
-import CategoryForm from "./(components)/categoryForm";
 import ImageForm from "./(components)/imageForm";
 import LinkAndSoursesForm from "./(components)/LinksAndSoursesForm";
-import { Button } from "@/components/ui/button";
 import NavbarForm from "./(components)/Navbar";
 import TittleForm from "./(components)/tittleform";
 import CardCategorySelect from "./(components)/categoryForm";
 import { getPrismaClient } from "@/lib/db";
+import Actionform from "./(components)/actionform";
 export default async function CreationPage({ params }: { params: { cardid: string } }) {
 
 
@@ -20,6 +19,17 @@ export default async function CreationPage({ params }: { params: { cardid: strin
   const token = (await cookies()).get("admin_session");
   if (!token) return redirect("/admin/login");
  
+  const requiredFields = [
+    card?.tittle,
+    card?.description,
+    card?.imageUrl,
+
+  ];
+
+  const totalFields = requiredFields.length;
+  const completedFields = requiredFields.filter(Boolean).length;
+  const completionText = `(${completedFields}/${totalFields})`;
+  const isComplete = requiredFields.every(Boolean);
   return (
     <div className="min-h-screen bg-[#f7f6f2] pb-8">
 
@@ -31,6 +41,7 @@ export default async function CreationPage({ params }: { params: { cardid: strin
         <h1 className="text-2xl font-bold mb-1">إضافة شبهة جديدة</h1>
         <p className="text-gray-500 text-sm">
           املأ النموذج لتوثيق الشبهة ومراجعتها.
+          {completionText}
         </p>
       </div>
 
@@ -65,14 +76,11 @@ export default async function CreationPage({ params }: { params: { cardid: strin
        />
 
         {/* أزرار */}
-        <div className="flex flex-col md:flex-row gap-3">
-          <Button className="bg-[#6d7b52] hover:bg-[#5a6842] text-white w-full md:w-auto font-bold py-2 rounded">
-            إرسال الشبهة
-          </Button>
-          <Button variant="outline" className="w-full md:w-auto font-bold py-2 rounded">
-            مسح الحقول
-          </Button>
-        </div>
+        <Actionform 
+        cardid={cardid}
+        isComplete={isComplete} 
+        isPublished={card?.isPublished}
+          />
       </div>
 
       {/* Footer */}

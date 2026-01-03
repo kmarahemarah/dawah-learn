@@ -16,10 +16,10 @@ export async function POST(req: Request) {
   
   const card=await getPrismaClient().card.create({
     data:{
-      tittle: 'untittled',
-      description: 'no description',
-      linkes: 'no links',
-      imageUrl: 'no image',
+      tittle: '',
+      description: '',
+      linkes: '',
+      imageUrl: '',
   
     }
   })

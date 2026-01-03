@@ -4,6 +4,7 @@ import { UploadCloud } from "lucide-react";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import axios from "axios";
+import { useRouter } from "next/navigation";
 
 type Props = {
   cardid: string;
@@ -14,7 +15,7 @@ const ImageForm = ({ cardid, initialImage }: Props) => {
   const [fileName, setFileName] = useState<string | null>(null);
   const [preview, setPreview] = useState<string | null>(initialImage || null);
   const [loading, setLoading] = useState(false);
-
+const router=useRouter();
   const handleUpload = async (file: File) => {
     setLoading(true);
     try {
@@ -35,6 +36,7 @@ const ImageForm = ({ cardid, initialImage }: Props) => {
       await axios.patch(`/api/admin/${cardid}`, { imageUrl: data.secure_url });
 
       toast.success("Image uploaded!");
+      router.refresh();
     } catch (err) {
       console.log(err);
       toast.error("Upload failed");
