@@ -1,7 +1,12 @@
 import { Button } from "@/components/ui/button";
 import { Box, Shield, Users, BookOpen } from "lucide-react";
-
-export default function Home() {
+import { getPrismaClient } from "@/lib/db";
+import CardsShowing from "./(components)/cardsshowing";
+export default async function Home() {
+  const db = getPrismaClient();
+  const cards = await db.card.findMany(
+  ) 
+  const cardcategory= await db.category.findMany()
   return (
     <div className="min-h-screen ">
                                                       {/* Navbar */}
@@ -121,30 +126,8 @@ export default function Home() {
                                       {/* Features Section2 */}
 
                                     {/* التصنيف حسب الأقسام */}
-  <div className="bg-[#8971510f] w-full py-10 px-2 md:px-8 rounded-lg">
-    <h2 className="text-2xl md:text-3xl font-bold text-center mb-8">
-      التصنيف حسب الأقسام
-    </h2>
-    <div className="flex flex-wrap justify-center gap-4 mb-10">
-      <button className="bg-white px-4 py-2 rounded shadow text-base font-semibold">المسيحيون</button>
-      <button className="bg-white px-4 py-2 rounded shadow text-base font-semibold">الشيعة</button>
-      <button className="bg-white px-4 py-2 rounded shadow text-base font-semibold">العلمانيين</button>
-      <button className="bg-white px-4 py-2 rounded shadow text-base font-semibold">الملحدون</button>
-      <button className="bg-white px-4 py-2 rounded shadow text-base font-semibold">أخرى</button>
-    </div>
-    {/* Cards Placeholder */}
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <div className="bg-[#dbe7dd] h-48 rounded-lg shadow flex flex-col justify-end p-4">
-        {/* محتوى الكارت من الباك اند */}
-      </div>
-      <div className="bg-[#eae7d6] h-48 rounded-lg shadow flex flex-col justify-end p-4">
-        {/* محتوى الكارت من الباك اند */}
-      </div>
-      <div className="bg-[#f5f5e6] h-48 rounded-lg shadow flex flex-col justify-end p-4">
-        {/* محتوى الكارت من الباك اند */}
-      </div>
-    </div>
-  </div>
+  <CardsShowing cards={cards} Category={cardcategory} />
+  
                             {/* التصنيف حسب الأقسام */}
 
                               {/* Footer Section */}
